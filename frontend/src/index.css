@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-surface text-gray-100 antialiased; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-card; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+}
+
+@layer components {
+  .btn { @apply px-4 py-2 rounded-lg font-medium transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-accent hover:bg-accent-muted text-white; }
+  .btn-ghost { @apply btn border border-border hover:border-accent hover:text-accent text-gray-300; }
+  .card { @apply bg-card border border-border rounded-xl p-4; }
+  .badge { @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium; }
+  .badge-green  { @apply badge bg-success/20 text-success; }
+  .badge-yellow { @apply badge bg-warn/20 text-warn; }
+  .badge-red    { @apply badge bg-danger/20 text-danger; }
+  .badge-blue   { @apply badge bg-accent/20 text-accent; }
+  .badge-gray   { @apply badge bg-muted/20 text-muted; }
+  .mono { @apply font-mono text-sm; }
+  .section-title { @apply text-lg font-semibold text-gray-100 mb-3; }
+  .kpi-tile { @apply card flex flex-col gap-1; }
+  .kpi-value { @apply text-3xl font-bold text-gray-100; }
+  .kpi-label { @apply text-xs text-muted uppercase tracking-wide; }
+}
+
+.proof-block {
+  background: #0a0c14;
+  border: 1px solid theme('colors.border');
+  border-radius: 0.5rem;
+  padding: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.agent-step {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.agent-step::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 1.5rem;
+  bottom: 0;
+  width: 1px;
+  background: theme('colors.border');
+}
+
+.agent-step:last-child::before { display: none; }
+
+.score-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
